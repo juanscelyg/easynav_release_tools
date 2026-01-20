@@ -1,0 +1,15 @@
+#!/bin/bash
+
+echo "Updating"
+apt update > /dev/null
+
+echo "rosdep install --from-paths src --ignore-src -y -r"
+rosdep install --from-paths src --ignore-src -y -r > /dev/null 
+
+echo "colcon build ..."
+colcon build > /dev/null
+
+echo "source install/setup.bash ..."
+source install/setup.bash > /dev/null
+
+echo "Setup ready!"

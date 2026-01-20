@@ -1,0 +1,44 @@
+#####################
+# Base images #
+#####################
+FROM osrf/ros:kilted-desktop-full as kilted_base
+
+# Labels
+LABEL maintainer="Juan S. Cely"
+LABEL contact="juanscelyg@gmail.com"
+LABEL description="Easynav Plugins Release Docker for kilted"
+
+# ==
+# Select shell
+# ==
+SHELL ["/bin/bash", "-c"]
+
+# ==
+# Run bash
+# ==
+CMD ["/bin/bash"]
+WORKDIR /root/release_ws
+
+###############################################################
+# Release image
+# According to distro
+###############################################################
+FROM kilted_base as kilted
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+ARG ROS_DISTRO="kilted"
+
+RUN mkdir -p /root/release_ws/src
+
+RUN apt update \
+    && apt-get install -y \
+        apt-utils \
+        debconf
+
+RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc \
+    && echo "source /root/release_ws/install/setup.bash" >> ~/.bashrc
+
+COPY docker/first_run.sh first_run.sh
+
+RUN bash -c "source /opt/ros/${ROS_DISTRO}/setup.bash && ./first_run.sh"

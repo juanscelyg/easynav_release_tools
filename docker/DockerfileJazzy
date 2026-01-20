@@ -1,0 +1,48 @@
+#####################
+# Base images #
+#####################
+FROM osrf/ros:jazzy-desktop-full as jazzy_base
+
+# Labels
+LABEL maintainer="Juan S. Cely"
+LABEL contact="juanscelyg@gmail.com"
+LABEL description="Easynav Plugins Release Docker for jazzy"
+
+# ==
+# Select shell
+# ==
+SHELL ["/bin/bash", "-c"]
+
+# ==
+# Run bash
+# ==
+CMD ["/bin/bash"]
+WORKDIR /root/release_ws
+
+###############################################################
+# Release image
+# According to distro
+###############################################################
+FROM jazzy_base as jazzy
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+ARG ROS_DISTRO="jazzy"
+
+RUN mkdir -p /root/release_ws/src
+
+RUN apt update \
+    && apt-get install -y \
+        apt-utils \
+        debconf
+
+RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc \
+    && echo "source /root/release_ws/install/setup.bash" >> ~/.bashrc
+
+RUN cd /root/release_ws/src \
+    && git clone https://github.com/EasyNavigation/EasyNavigation.git -b jazzy \
+    && cd /root/release_ws 
+
+COPY docker/first_run.sh first_run.sh
+
+RUN bash -c "source /opt/ros/${ROS_DISTRO}/setup.bash && ./first_run.sh"

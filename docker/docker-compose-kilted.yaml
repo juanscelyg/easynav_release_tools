@@ -1,0 +1,14 @@
+services:
+  easynav_plugins_kilted:
+    build:
+      context: ..
+      dockerfile: docker/DockerfileKilted
+      target: kilted
+    stdin_open: true
+    tty: true
+    network_mode: "host"
+    volumes:
+      - ../../easynav_plugins:/root/release_ws/src/easynav_plugins
+    # environment:
+    #   - ROS_IP=127.0.0.1
+    command: "/bin/bash"
