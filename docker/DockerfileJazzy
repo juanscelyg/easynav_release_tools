@@ -34,14 +34,11 @@ RUN mkdir -p /root/release_ws/src
 RUN apt update \
     && apt-get install -y \
         apt-utils \
-        debconf
+        debconf \
+        ros-jazzy-easynav*
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc \
     && echo "source /root/release_ws/install/setup.bash" >> ~/.bashrc
-
-RUN cd /root/release_ws/src \
-    && git clone https://github.com/EasyNavigation/EasyNavigation.git -b jazzy \
-    && cd /root/release_ws 
 
 COPY docker/first_run.sh first_run.sh
 

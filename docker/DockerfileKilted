@@ -34,7 +34,8 @@ RUN mkdir -p /root/release_ws/src
 RUN apt update \
     && apt-get install -y \
         apt-utils \
-        debconf
+        debconf \
+        ros-kilted-easynav*
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc \
     && echo "source /root/release_ws/install/setup.bash" >> ~/.bashrc
