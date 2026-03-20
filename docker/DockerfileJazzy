@@ -35,6 +35,7 @@ RUN apt update \
     && apt-get install -y \
         apt-utils \
         debconf \
+        catkin-tools \
         ros-jazzy-easynav*
 
 RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc \
