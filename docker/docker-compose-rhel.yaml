@@ -8,7 +8,9 @@ services:
     tty: true
     network_mode: "host"
     volumes:
+      - ../../EasyNavigation:/root/release_ws/src/EasyNavigation
       - ../../easynav_plugins:/root/release_ws/src/easynav_plugins
+
     # environment:
     #   - ROS_IP=127.0.0.1
     command: "/bin/bash"

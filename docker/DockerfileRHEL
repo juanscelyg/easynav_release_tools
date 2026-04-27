@@ -58,6 +58,6 @@ RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 RUN cd /root/release_ws && colcon build --symlink-install
 RUN echo "source /root/release_ws/install/setup.bash" >> ~/.bashrc
 
-# COPY docker/first_run.sh first_run.sh
+COPY docker/first_run.sh /root/release_ws/first_run.sh
 
-# RUN bash -c "source /opt/ros/${ROS_DISTRO}/setup.bash && ./first_run.sh"
+RUN bash -c "source /opt/ros/${ROS_DISTRO}/setup.bash"

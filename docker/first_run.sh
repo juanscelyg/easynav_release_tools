@@ -1,5 +1,9 @@
 #!/bin/bash
 
+echo "init"
+rosdep init
+rosdep update 
+
 echo "Updating"
 apt update > /dev/null
 
