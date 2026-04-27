@@ -1,0 +1,14 @@
+services:
+  easynav_plugins_rhel:
+    build:
+      context: ..
+      dockerfile: docker/DockerfileRHEL
+      target: rhel
+    stdin_open: true
+    tty: true
+    network_mode: "host"
+    volumes:
+      - ../../easynav_plugins:/root/release_ws/src/easynav_plugins
+    # environment:
+    #   - ROS_IP=127.0.0.1
+    command: "/bin/bash"
