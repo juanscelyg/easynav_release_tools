@@ -1,0 +1,22 @@
+services:
+  easynav:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: humble
+    stdin_open: true
+    tty: true
+    network_mode: "host"
+    volumes:
+      - ../../easynav_plugins:/root/release_ws/src/easynav_plugins
+      - ../../EasyNavigation:/root/release_ws/src/EasyNavigation
+      - ../../NavMap:/root/release_ws/src/NavMap
+      - /dev/dri:/dev/dri
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    command: "/bin/bash"

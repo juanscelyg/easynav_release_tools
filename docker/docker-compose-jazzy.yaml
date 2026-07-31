@@ -2,7 +2,7 @@ services:
   easynav_plugins_jazzy:
     build:
       context: ..
-      dockerfile: docker/DockerfileJazzy
+      dockerfile: docker/Dockerfile
       target: jazzy
     stdin_open: true
     tty: true

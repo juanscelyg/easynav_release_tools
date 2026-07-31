@@ -2,7 +2,7 @@ services:
   easynav_plugins_kilted:
     build:
       context: ..
-      dockerfile: docker/DockerfileKilted
+      dockerfile: docker/Dockerfile
       target: kilted
     stdin_open: true
     tty: true
